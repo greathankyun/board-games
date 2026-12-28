@@ -130,7 +130,7 @@ main{grid-area:main;min-width:0}
 .intel .ilab svg{width:20px;height:20px}
 .intel ul{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column;gap:6px;max-height:260px;overflow:auto}
 .intel li{font-size:13.5px;line-height:1.45;display:flex;gap:8px;align-items:flex-start}
-.intel li .rt{font-family:var(--f-num);font-weight:700;font-size:11px;border:1.5px solid var(--pink2);border-radius:6px;padding:0 5px;background:var(--card);white-space:nowrap;margin-top:1px}
+.intel li .rt{font-family:var(--f-num);font-weight:700;font-size:12px;border:1.5px solid var(--pink2);border-radius:6px;padding:0 5px;background:var(--card);white-space:nowrap;margin-top:1px}
 .intel li.void{opacity:.45;text-decoration:line-through}
 .intel .inote{font-size:12.5px;color:#5B4A40;margin-top:8px}
 .intel .big{font-size:22px;font-weight:900;margin:8px 0 2px}
@@ -158,7 +158,7 @@ main{grid-area:main;min-width:0}
 .pl.cur{background:var(--pink)}
 .pl .av{width:52px;height:52px;flex:none}
 .pl .nm{font-size:17px;font-weight:900;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
-.tag{font-size:11px;font-weight:700;border:1.5px solid var(--line2);border-radius:6px;padding:0 5px;color:var(--muted);background:var(--card)}
+.tag{font-size:12px;font-weight:700;border:1.5px solid var(--line2);border-radius:6px;padding:0 5px;color:var(--muted);background:var(--card)}
 .pl .fig{display:flex;flex-wrap:wrap;gap:2px 12px;font-size:13px;color:var(--muted)}
 .pl .fig b{font-family:var(--f-num);font-weight:800;color:var(--ink);font-size:16px;margin-left:3px}
 
@@ -234,12 +234,23 @@ table.res th:first-child,table.res td:first-child{text-align:left;font-family:va
 .hold:disabled{opacity:.5;cursor:not-allowed}
 .cardsrow{display:flex;flex-wrap:wrap;gap:6px}
 .cardsrow button{border:2px solid rgba(255,255,255,.55);background:rgba(255,255,255,.06);color:var(--green-ink);border-radius:12px;padding:7px 11px;font-weight:900;cursor:pointer;text-align:left;display:flex;flex-direction:column}
-.cardsrow button small{font-weight:700;font-size:11px;opacity:.85}
+.cardsrow button small{font-weight:700;font-size:12px;opacity:.85}
 .cardsrow button.on{background:var(--card);color:var(--ink);border-color:var(--card)}
 .cardsrow button:disabled{opacity:.4;cursor:not-allowed}
 .prize{display:flex;flex-wrap:wrap;gap:3px;margin-top:3px}
-.prize span{font-size:11px;font-weight:900;border-radius:6px;padding:0 5px;background:var(--paper2)}
+.prize span{font-size:12px;font-weight:900;border-radius:6px;padding:0 5px;background:var(--paper2)}
 img.av{display:block;border-radius:50%;object-fit:cover}
+/* 手機：機台在上、按鈕緊接在下，按住時看得到爪子 */
+@media (max-width:640px){
+  .board{display:flex;flex-direction:column;align-items:stretch;gap:12px}
+  .board>main{display:contents}
+  .board>*,.board>main>*{order:3}
+  .board>.hero,.board>main>.sect{display:none}
+  .board>main>.machine{order:1;width:100%;padding:8px 8px 6px}
+  .board>.desk{order:2;margin-top:8px;padding:14px 14px 16px}
+  .machine{scroll-margin-top:8px}
+  .hold{padding:20px 12px}
+}
 </style>
 <link rel="stylesheet" href="../../assets/ui.css">
 </head>
@@ -341,7 +352,10 @@ function setupSeatsHandle(cfg,m,redraw){
   return false;
 }
 function seatsToPlayers(cfg,aiNames){return cfg.seats.slice(0,cfg.n).map((s,i)=>({name:(s.name||'').trim()||(s.ai?aiNames[i%aiNames.length]:'玩家'+(i+1)),ai:s.ai}));}
-function scrollDeskIntoView(){if(innerWidth<=1040){const d=$('#desk');const r=d.getBoundingClientRect();if(r.top<0||r.top>innerHeight*.6)d.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});}}
+function scrollDeskIntoView(){
+  /* 手機上要點的東西排在操作面板上面，所以捲到它，不捲到面板 */
+  if(innerWidth<=640){const t=$('.machine'),b=t.getBoundingClientRect();if(b.top<0||b.bottom+220>innerHeight)t.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});return;}
+  if(innerWidth<=1040){const d=$('#desk');const r=d.getBoundingClientRect();if(r.top<0||r.top>innerHeight*.6)d.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});}}
 
 
 /* ================= constants ================= */
