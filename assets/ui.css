@@ -16,6 +16,13 @@
   .hero h2{font-size:26px;gap:10px;margin-top:2px}
 }
 
+/* 平板：進度列移到第二行，不再壓到遊戲名和右邊按鈕 */
+@media (min-width:641px) and (max-width:1279px){
+  .top .vsep,.top .brand small{display:none}
+  .top .tops{margin-left:auto}
+  .top .steps{order:3;flex-basis:100%;justify-content:flex-start;overflow-x:auto;padding-bottom:2px}
+}
+
 /* 觸控：避免連點放大、按鈕按下有回饋 */
 button,.btn,[data-m]{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 
