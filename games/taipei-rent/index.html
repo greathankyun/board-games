@@ -779,7 +779,7 @@ function renderDesk(){
           return `<button data-act="${a}" class="${UI.act===a?'on':''}" ${any?'':'disabled'}><b>${inf.n}</b><span>${inf.d}</span></button>`;}).join('')}</div>`;
       if(UI.act&&UI.act!=='trade'&&UI.act!=='lottery'){
         const r=UI.room!=null?S.rooms[UI.room]:null;
-        h+=`<div class="dnote">${r?`${ACT_INFO[UI.act].n}：${rn(r)}${UI.act==='buy'?`，價格 ${price(i,r)}`:UI.act==='move'?`，月租 ${rent(r)}、居住 ${comfort(r)}`:''}`:'在左邊的房市點一間發亮的房間'}</div>
+        h+=`<div class="dnote">${r?`${ACT_INFO[UI.act].n}：${rn(r)}${UI.act==='buy'?`，價格 ${price(i,r)}`:UI.act==='move'?`，月租 ${rent(r)}、居住 ${comfort(r)}`:''}`:'在「台北房市」點一間發亮的房間'}</div>
           <button class="confirm" id="btnDo" ${r?'':'disabled'}>確定${ACT_INFO[UI.act].n} ${ICONS.arrow}</button>`;
       }else if(UI.act==='lottery'){
         h+=`<div class="dnote">登記後，本輪結束時如果有空的社宅，會在登記的人裡抽籤（房客兩張籤）。社宅月租 1、居住 3。</div><button class="confirm" id="btnDo">登記抽籤 ${ICONS.arrow}</button>`;

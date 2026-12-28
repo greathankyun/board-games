@@ -636,7 +636,7 @@ function renderDesk(){
       const sc=scoreGrid(p.grid);
       if(S.phase==='place'){
         const t=UI.mi!=null?S.market[UI.mi]:null;
-        h+=`<div class="dhead"><h2>擺家具</h2><span class="pill">${esc(p.name)}</span></div><div class="dsub">${t?`拿著${COLORS[t.c]}${FURN[t.f].n}，點一個空格擺下去`:'先在左邊的市場挑一片家具'}</div>
+        h+=`<div class="dhead"><h2>擺家具</h2><span class="pill">${esc(p.name)}</span></div><div class="dsub">${t?`拿著${COLORS[t.c]}${FURN[t.f].n}，點一個空格擺下去`:'先在「家具市場」挑一片家具'}</div>
          <div class="grid">${p.grid.map((x,k)=>x?tileHTML(x):`<button class="cellb ${UI.k===k?'prev':''}" data-k="${k}" ${t?'':'disabled'} aria-label="第 ${k+1} 格">${UI.k===k&&t?'':'＋'}</button>`).join('')}</div>
          <div class="sc"><span>目前<b>${sc.total}</b>分</span><span>貓<b>${sc.n}</b></span><span>空格<b>${p.grid.filter(x=>!x).length}</b></span></div>
          ${!S.market.length?'':`<div class="dnote">小提示：擺完之後，如果有貓窩符合上方貓咪的條件，就能馬上領養一隻。</div>`}

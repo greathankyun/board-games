@@ -873,7 +873,7 @@ function renderDesk(){
          ${t.why?`<div class="dnote warn">${t.why}</div>`:note?`<div class="dnote">${note}</div>`:''}
          <button class="confirm" id="btnConfirm" ${t.ok?'':'disabled'}>確認${buy?'買入':'賣出'} ${ICONS.arrow}</button>`;
       }else{
-        h+=`<div class="empty"><b>選一家公司</b>點左邊任一張公司卡，開始買進或賣出。</div>`;
+        h+=`<div class="empty"><b>選一家公司</b>點任一張公司卡，開始買進或賣出。</div>`;
       }
       h+=`<button class="passbtn" id="btnPass">按兵不動</button>`;
     }else{

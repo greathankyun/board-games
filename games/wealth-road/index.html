@@ -1391,7 +1391,7 @@ function renderDesk(){
     const pi=S.cur,p=S.players[pi];
     if(myTurn()){
       h+=`<div class="dhead"><h2>你的下一步</h2><span class="pill">輪到你了</span></div><div class="dsub">${esc(p.name)} · 還有 ${p.left} 個時間棋 · 現金 $${p.cash}</div>`;
-      h+=UI.sp?spForm(pi):`<div class="empty"><b>選一個行動格</b>點左邊的行動格，放下一個時間棋。</div>`;
+      h+=UI.sp?spForm(pi):`<div class="empty"><b>選一個行動格</b>點任一個行動格，放下一個時間棋。</div>`;
       if(!UI.sp&&hasDebt(p))h+=`<button class="repaybtn" id="btnRepay">還款（不佔時間棋）</button>`;
     }else{
       const mine=pi===S.viewer&&UI.pending;

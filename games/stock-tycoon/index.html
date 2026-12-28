@@ -917,7 +917,7 @@ function renderDesk(){
       const hand=viewerHand();
       h+=`<div class="dhead"><h2>埋內線</h2><span class="pill">第 ${S.day} 天</span></div><div class="dsub">${esc(S.players[S.viewer].name)}：選一張卡，再點一檔股票</div>
         <div class="hand">${hand.map(id=>cardHTML(id,{pick:1,on:UI.card===id})).join('')}</div>
-        ${UI.sel!=null?`<div class="target">${ICONS[SECTOR_ICON[UI.sel]]}<b>${STOCKS[UI.sel].name}</b><span class="vs"></span><span class="cur">現價<span>$${price(S,UI.sel)}</span></span></div>`:'<div class="dnote">點左邊任一張股票卡，選擇要埋的目標。</div>'}
+        ${UI.sel!=null?`<div class="target">${ICONS[SECTOR_ICON[UI.sel]]}<b>${STOCKS[UI.sel].name}</b><span class="vs"></span><span class="cur">現價<span>$${price(S,UI.sel)}</span></span></div>`:'<div class="dnote">點任一張股票卡，選擇要埋的目標。</div>'}
         <button class="confirm" id="btnPlant" ${UI.card!=null&&UI.sel!=null?'':'disabled'}>蓋牌埋下 ${ICONS.arrow}</button>${ready}`;
     }else{
       h+=`<div class="dhead"><h2>${UI.pending?'送出中':'等待佈局'}</h2><span class="pill soft">第 ${S.day} 天</span></div><div class="empty"><b>大家正在偷偷埋內線</b>全部埋好就開盤交易。</div>${ready}`;
@@ -939,7 +939,7 @@ function renderDesk(){
          <button class="confirm" id="btnConfirm" ${t.ok?'':'disabled'}>確認${buy?'買進':'賣出'} ${ICONS.arrow}</button>
          <div class="dlab">或是花 $${RUMOR_COST} 放話（公開，算一手）</div>
          <div class="rumor"><button data-rumor="1" ${canRumor(S,pi)?'':'disabled'}>看好 ▲1</button><button data-rumor="-1" ${canRumor(S,pi)?'':'disabled'}>唱衰 ▼1</button></div>`;
-      }else h+=`<div class="empty"><b>選一檔股票</b>點左邊任一張股票卡，開始買進、賣出或放話。</div>`;
+      }else h+=`<div class="empty"><b>選一檔股票</b>點任一張股票卡，開始買進、賣出或放話。</div>`;
       h+=`<button class="passbtn" id="btnPass">觀望不動</button>`;
     }else{
       const mine=pi===S.viewer&&UI.pending;

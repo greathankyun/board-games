@@ -683,7 +683,7 @@ function renderDesk(){
         </div>`;
       const sel=UI.sel||[];
       if(UI.mode==='new')h+=`<button class="confirm" id="btnGo">開拍 ${ICONS.arrow}</button>`;
-      else if(UI.mode==='resell'||UI.mode==='pawn'||UI.mode==='appraise')h+=`<div class="dnote">${sel.length?itn(sel[0]):'在左邊你的庫存點一件寶物'}</div><button class="confirm" id="btnGo" ${sel.length===1?'':'disabled'}>${{resell:'拿出來拍賣',pawn:'典當',appraise:'鑑定'}[UI.mode]} ${ICONS.arrow}</button>`;
+      else if(UI.mode==='resell'||UI.mode==='pawn'||UI.mode==='appraise')h+=`<div class="dnote">${sel.length?itn(sel[0]):'在「當鋪庫存」點一件你的寶物'}</div><button class="confirm" id="btnGo" ${sel.length===1?'':'disabled'}>${{resell:'拿出來拍賣',pawn:'典當',appraise:'鑑定'}[UI.mode]} ${ICONS.arrow}</button>`;
       else if(UI.mode==='sell'){const ok=UI.col!=null&&setOK(UI.col,sel);
         h+=`<div class="dnote">${UI.col==null?'先點一位收藏家，再點寶物':`${COLLECTORS[UI.col].n}：已選 ${sel.length}/${COLLECTORS[UI.col].size} 件${ok?`，可拿 $${payout(UI.col,sel)}（有贗品的話每件 ${CATCH*100}% 被抓）`:''}`}</div><button class="confirm" id="btnGo" ${ok?'':'disabled'}>成交 ${ICONS.arrow}</button>`;}
       if(clear)h+=`<button class="passbtn" id="btnDone">清倉結束</button>`;

@@ -749,7 +749,7 @@ function renderDesk(){
           <button data-a="stab" ${canAct(i,'stab',pt)?'':'disabled'}>穩定病況<span>1 點・倒數 +${p.role===1?2:1}</span></button>
           ${p.role===0&&pt.tri&&pt.lvl===1?`<button data-a="rescue" ${canAct(i,'rescue',pt)?'':'disabled'}>急救<span>免費・倒數 +2</span></button>`:''}
          </div>`;
-      }else h+=`<div class="empty"><b>點一位病人</b>在左邊的床位或候診區選病人，這裡會出現可以做的事。</div>`;
+      }else h+=`<div class="empty"><b>點一位病人</b>先在「床位」或「候診區」選病人，這裡會出現可以做的事。</div>`;
       if(p.role===3)h+=`<div class="acts2"><button data-a="calm" ${canAct(i,'calm')?'':'disabled'}>安撫家屬<span>免費・投訴 −1</span></button></div>`;
       if(p.hand.length)h+=`<div class="dsec"><div class="dlab">處置卡<small>${pt?'會用在選定的病人':'有些卡要先選病人'}</small></div><div class="cards">${p.hand.map((c,ci)=>`<button data-card="${ci}" ${cardUsable(c,pt)?'':'disabled style="opacity:.45;cursor:not-allowed"'}><b>${CARDS[c].n}</b><span>${CARDS[c].d}</span></button>`).join('')}</div></div>`;
       h+=`<button class="confirm" id="btnEnd">${S.ap>0?'結束這個角色的回合':'回合結束'} ${ICONS.arrow}</button>`;
