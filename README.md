@@ -32,8 +32,14 @@
 - `assets/ui.css`：所有遊戲共用的手機版排版修正
 - `manifest.webmanifest`、`icons/`：PWA 安裝資訊
 - `covers/<id>.webp`：大廳封面圖（1536×640，12:5）。檔案存在就會蓋過程式畫的佔位圖，沒有就維持佔位圖，不用改程式。封面圖不放進 `PRECACHE`，第一次看過之後才會被快取
-- `sw.js`：離線快取。新增遊戲時把檔案加進 `PRECACHE`，並把 `VERSION` 加一
+- `sw.js`：離線快取。新增遊戲時把 `./games/<id>/` 加進 `PRECACHE`（不要加 `index.html`，Cloudflare 會轉址，離線會打不開），並把 `VERSION` 加一
+- `assets/fonts/`、`assets/vendor/`：字型和 Firebase SDK 都放在自己的網站上，不依賴 Google Fonts 或其他 CDN（有些醫院、公司網路會擋）。頁面不要再加外部資源
+- `_headers`、`404.html`：Cloudflare Pages 的快取標頭與找不到頁面時的畫面
 - `.github/workflows/pages.yml`：推到 `main` 就自動部署到 GitHub Pages
+
+## Cloudflare Pages 設定
+
+連接這個 repo，Production branch 選 `main`，Framework preset 選 None，Build command 和 Build output directory 都留空。
 
 ## 本機測試
 

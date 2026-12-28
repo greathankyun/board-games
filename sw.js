@@ -1,54 +1,41 @@
 // 遊戲群島 Playlands service worker：先用快取、背景更新，讓遊戲離線也能玩。
 // 新增遊戲時把檔案加進 PRECACHE，並把 VERSION 加一。
-const VERSION = 'v23';
+const VERSION = 'v24';
 const CACHE = 'board-games-' + VERSION;
-const FONT_CACHE = 'board-games-fonts';
+const FONT_CACHE = 'board-games-fonts-v2';
 const PRECACHE = [
   './',
-  './index.html',
   './manifest.webmanifest',
   './icons/icon-192.png',
   './icons/icon-512.png',
   './icons/icon-maskable-512.png',
   './icons/apple-touch-icon.png',
   './games/proxy-war/',
-  './games/proxy-war/index.html',
   './games/blank-agents/',
-  './games/blank-agents/index.html',
   './games/unsigned/',
-  './games/unsigned/index.html',
   './games/seven-days/',
-  './games/seven-days/index.html',
   './games/wealth-road/',
-  './games/wealth-road/index.html',
   './games/red-envelope/',
-  './games/red-envelope/index.html',
   './games/office-mole/',
-  './games/office-mole/index.html',
   './games/er-24/',
-  './games/er-24/index.html',
   './games/cat-cafe/',
-  './games/cat-cafe/index.html',
   './games/influencer/',
-  './games/influencer/index.html',
   './games/pudu/',
-  './games/pudu/index.html',
   './games/taipei-rent/',
-  './games/taipei-rent/index.html',
   './games/magic-exam/',
-  './games/magic-exam/index.html',
   './games/claw-master/',
-  './games/claw-master/index.html',
   './games/time-pawn/',
-  './games/time-pawn/index.html',
   './games/stock-tycoon/',
-  './games/stock-tycoon/index.html',
   './games/futures-warrior/',
-  './games/futures-warrior/index.html',
   './assets/table.js',
   './assets/net.js',
   './assets/intro.js',
   './assets/ui.css',
+  './assets/fonts/noto-sans-tc.css',
+  './assets/fonts/noto-serif-tc.css',
+  './assets/fonts/outfit.css',
+  './assets/vendor/firebase-app-compat-10.12.2.js',
+  './assets/vendor/firebase-database-compat-10.12.2.js',
   './assets/avatars/avatar-1.webp',
   './assets/avatars/avatar-2.webp',
   './assets/avatars/avatar-3.webp',
@@ -157,6 +144,10 @@ const PRECACHE = [
   './games/wealth-road/img/teach.webp',
 ];
 
+// 頁面一律用資料夾網址（結尾 /）存取快取：Cloudflare 會把 /index.html 轉址到 /，
+// 而轉址過的回應不能拿來回覆頁面請求，所以 PRECACHE 裡不要放 index.html。
+const pageUrl = url => url.origin + url.pathname.replace(/index\.html$/, '');
+
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(PRECACHE.map(u => new Request(u, {cache: 'reload'})))).then(() => self.skipWaiting()));
 });
@@ -174,23 +165,25 @@ self.addEventListener('fetch', e => {
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
 
-  // Google Fonts：快取優先
-  if (url.hostname === 'fonts.googleapis.com' || url.hostname === 'fonts.gstatic.com') {
+  if (url.origin !== self.location.origin) return;
+
+  // 字型檔：內容不會變，快取優先；用到哪個字塊才抓，抓過就離線可用
+  if (url.pathname.endsWith('.woff2')) {
     e.respondWith(caches.open(FONT_CACHE).then(async c => {
       const hit = await c.match(req);
       if (hit) return hit;
-      try { const res = await fetch(req); c.put(req, res.clone()); return res; }
-      catch (err) { return hit || Response.error(); }
+      const res = await fetch(req);
+      if (res.ok) c.put(req, res.clone());
+      return res;
     }));
     return;
   }
-  if (url.origin !== self.location.origin) return;
 
   // 頁面：網路優先，拿不到才用快取，確保一更新就看得到新版
   if (req.mode === 'navigate') {
     e.respondWith(caches.open(CACHE).then(async c => {
-      try { const res = await fetch(req); if (res.ok) c.put(req, res.clone()); return res; }
-      catch (err) { return (await c.match(req, {ignoreSearch: true})) || (await c.match('./index.html')) || Response.error(); }
+      try { const res = await fetch(req); if (res.ok) c.put(pageUrl(url), res.clone()); return res; }
+      catch (err) { return (await c.match(pageUrl(url))) || (await c.match('./')) || Response.error(); }
     }));
     return;
   }
@@ -211,7 +204,6 @@ self.addEventListener('fetch', e => {
     if (hit) { e.waitUntil(net); return hit; }
     const res = await net;
     if (res) return res;
-    if (req.mode === 'navigate') return (await c.match('./index.html')) || Response.error();
     return Response.error();
   }));
 });

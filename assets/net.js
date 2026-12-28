@@ -15,6 +15,7 @@
    GAME = {id,name,hostKey,clientKey,min,max,aiNames,secretHint,
            start(cfg), strip(pub), secret(i), applySecret(seat,sec), waiting(), action(seat,a),
            afterTakeover(seats), afterReclaim?(seat), resumeUI(), clientReset(prev), clientModal()} */
+const NET_BASE=document.currentScript.src;
 const FIREBASE_CONFIG={"apiKey":"AIzaSyDX3vaUkNRwUVzY_0c_rcjlIz_cjlg_mmk","authDomain":"board-games-2c64d.firebaseapp.com","databaseURL":"https://board-games-2c64d-default-rtdb.asia-southeast1.firebasedatabase.app","projectId":"board-games-2c64d","storageBucket":"board-games-2c64d.firebasestorage.app","messagingSenderId":"1038938536228","appId":"1:1038938536228:web:931536e62f82f37fc91bb1"};
 const rid=(n=12)=>Array.from(crypto.getRandomValues(new Uint8Array(n)),b=>'abcdefghijkmnpqrstuvwxyz23456789'[b%32]).join('');
 const b64=u=>{let s='';for(let i=0;i<u.length;i+=0x8000)s+=String.fromCharCode.apply(null,u.subarray(i,i+0x8000));return btoa(s);};
@@ -48,9 +49,11 @@ function LocalTx(){
 function loadScript(src){return new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=()=>no(new Error('load '+src));document.head.appendChild(s);});}
 async function FirebaseTx(){
   if(!window.firebase){
-    const bases=['https://www.gstatic.com/firebasejs/10.12.2/','https://cdn.jsdelivr.net/npm/firebase@10.12.2/'];
+    // 自家網站先載入，不靠第三方 CDN；檔案不見時才退回 gstatic
+    const own=new URL('vendor/',NET_BASE).href;
+    const bases=[[own,'-10.12.2.js'],['https://www.gstatic.com/firebasejs/10.12.2/','.js']];
     let lastErr;
-    for(const base of bases){try{await loadScript(base+'firebase-app-compat.js');await loadScript(base+'firebase-database-compat.js');lastErr=null;break;}catch(e){lastErr=e;}}
+    for(const [base,ext] of bases){try{await loadScript(base+'firebase-app-compat'+ext);await loadScript(base+'firebase-database-compat'+ext);lastErr=null;break;}catch(e){lastErr=e;}}
     if(lastErr)throw new Error('無法載入連線元件');
   }
   if(!firebase.apps.length)firebase.initializeApp(FIREBASE_CONFIG);
