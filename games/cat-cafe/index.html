@@ -130,7 +130,7 @@ main{grid-area:main;min-width:0}
 .intel .ilab svg{width:20px;height:20px}
 .intel ul{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column;gap:6px;max-height:260px;overflow:auto}
 .intel li{font-size:13.5px;line-height:1.45;display:flex;gap:8px;align-items:flex-start}
-.intel li .rt{font-family:var(--f-num);font-weight:700;font-size:11px;border:1.5px solid var(--pink2);border-radius:6px;padding:0 5px;background:var(--card);white-space:nowrap;margin-top:1px}
+.intel li .rt{font-family:var(--f-num);font-weight:700;font-size:12px;border:1.5px solid var(--pink2);border-radius:6px;padding:0 5px;background:var(--card);white-space:nowrap;margin-top:1px}
 .intel li.void{opacity:.45;text-decoration:line-through}
 .intel .inote{font-size:12.5px;color:#5B4A40;margin-top:8px}
 .intel .big{font-size:22px;font-weight:900;margin:8px 0 2px}
@@ -158,7 +158,7 @@ main{grid-area:main;min-width:0}
 .pl.cur{background:var(--pink)}
 .pl .av{width:52px;height:52px;flex:none}
 .pl .nm{font-size:17px;font-weight:900;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
-.tag{font-size:11px;font-weight:700;border:1.5px solid var(--line2);border-radius:6px;padding:0 5px;color:var(--muted);background:var(--card)}
+.tag{font-size:12px;font-weight:700;border:1.5px solid var(--line2);border-radius:6px;padding:0 5px;color:var(--muted);background:var(--card)}
 .pl .fig{display:flex;flex-wrap:wrap;gap:2px 12px;font-size:13px;color:var(--muted)}
 .pl .fig b{font-family:var(--f-num);font-weight:800;color:var(--ink);font-size:16px;margin-left:3px}
 
@@ -277,6 +277,15 @@ table.res th:first-child,table.res td:first-child{text-align:left;font-family:va
 .desk .sc{color:rgba(255,255,255,.8)}.desk .sc b{color:#fff}
 
 img.av{display:block;border-radius:50%;object-fit:cover}
+/* 手機：先看到家具市場，選好家具後下面就是擺放格 */
+@media (max-width:640px){
+  .board{display:flex;flex-direction:column;align-items:stretch;gap:12px}
+  .board>main{display:contents}
+  .board>*,.board>main>*{order:3}
+  .board>.hero{order:0}
+  .board>main>.sect:first-child,.board>main>#market{order:1;margin-bottom:0}
+  .board>.desk{order:2}
+}
 </style>
 <link rel="stylesheet" href="../../assets/ui.css">
 </head>
@@ -383,7 +392,10 @@ function setupSeatsHandle(cfg,m,redraw){
   return false;
 }
 function seatsToPlayers(cfg,aiNames){return cfg.seats.slice(0,cfg.n).map((s,i)=>({name:(s.name||'').trim()||(s.ai?aiNames[i%aiNames.length]:'玩家'+(i+1)),ai:s.ai}));}
-function scrollDeskIntoView(){if(innerWidth<=1040){const d=$('#desk');const r=d.getBoundingClientRect();if(r.top<0||r.top>innerHeight*.6)d.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});}}
+function scrollDeskIntoView(){
+  /* 手機上要點的東西排在操作面板上面，所以捲到它，不捲到面板 */
+  if(innerWidth<=640){const t=$('main>.sect'),b=t.getBoundingClientRect();if(b.top<0||b.bottom+300>innerHeight)t.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});return;}
+  if(innerWidth<=1040){const d=$('#desk');const r=d.getBoundingClientRect();if(r.top<0||r.top>innerHeight*.6)d.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});}}
 
 /* ================= constants ================= */
 const W=4, CELLS=16, MARKET=4, CATROW=3;
@@ -636,7 +648,7 @@ function renderDesk(){
       const sc=scoreGrid(p.grid);
       if(S.phase==='place'){
         const t=UI.mi!=null?S.market[UI.mi]:null;
-        h+=`<div class="dhead"><h2>擺家具</h2><span class="pill">${esc(p.name)}</span></div><div class="dsub">${t?`拿著${COLORS[t.c]}${FURN[t.f].n}，點一個空格擺下去`:'先在左邊的市場挑一片家具'}</div>
+        h+=`<div class="dhead"><h2>擺家具</h2><span class="pill">${esc(p.name)}</span></div><div class="dsub">${t?`拿著${COLORS[t.c]}${FURN[t.f].n}，點一個空格擺下去`:'先在「家具市場」挑一片家具'}</div>
          <div class="grid">${p.grid.map((x,k)=>x?tileHTML(x):`<button class="cellb ${UI.k===k?'prev':''}" data-k="${k}" ${t?'':'disabled'} aria-label="第 ${k+1} 格">${UI.k===k&&t?'':'＋'}</button>`).join('')}</div>
          <div class="sc"><span>目前<b>${sc.total}</b>分</span><span>貓<b>${sc.n}</b></span><span>空格<b>${p.grid.filter(x=>!x).length}</b></span></div>
          ${!S.market.length?'':`<div class="dnote">小提示：擺完之後，如果有貓窩符合上方貓咪的條件，就能馬上領養一隻。</div>`}

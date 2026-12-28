@@ -9,10 +9,41 @@
   const LEFT=el=>el.classList.contains('setup-art')||el.tagName==='H2'||el.classList.contains('sub')||el.classList.contains('pitch');
   const m=location.pathname.match(/\/games\/([^/]+)\//);
   let cover=null;
+  // 島號（和大廳 GAMES 的順序一樣）；LIGHT 是淺色封面，標題改用深色字
+  const ORDER=['proxy-war','blank-agents','unsigned','seven-days','wealth-road','red-envelope','office-mole','er-24','cat-cafe','influencer','pudu','taipei-rent','magic-exam','claw-master','time-pawn','stock-tycoon','futures-warrior'];
+  const LIGHT=['unsigned','wealth-road','cat-cafe','claw-master'];
   if(m){
     cover=new Image();cover.className='intro-cover';cover.alt='';cover.decoding='async';
     cover.onload=()=>cover.classList.add('ok');cover.onerror=()=>{cover=null;};
     cover.src='../../covers/'+m[1]+'.webp';
+    // 封面標題用宋體；遊戲本身只載入黑體，這裡補上
+    const f=document.createElement('link');f.rel='stylesheet';f.href='../../assets/fonts/noto-serif-tc.css';document.head.appendChild(f);
+  }
+  // 封面：遊戲名疊在左邊的留白，下面蓋一枚登島章
+  function dress(l){
+    const art=l.querySelector('.setup-art'),h=l.querySelector('h2'),id=m[1],no=ORDER.indexOf(id)+1;
+    art.appendChild(cover);
+    if(h){
+      h.style.setProperty('--n',Math.max(4,[...h.textContent].reduce((n,c)=>n+(c.charCodeAt(0)<256?.6:1),0)));
+      if(LIGHT.includes(id))h.classList.add('dark');
+      art.appendChild(h);
+    }
+    const st=document.createElement('div');st.className='intro-stamp';
+    const im=new Image();im.alt='';im.onerror=()=>im.remove();im.src='../../assets/atlas/'+id+'.webp';
+    const b=document.createElement('b');b.textContent=no?'第 '+String(no).padStart(2,'0')+' 島':'登島';
+    st.append(im,b);art.appendChild(st);
+  }
+  // 開始鈕上方的一行摘要：手機上還沒捲到設定，也看得到幾個人、幾個 AI
+  function summary(r){
+    const acts=r.querySelector('.acts'),seats=[...r.querySelectorAll('.seats .seat')];
+    if(!acts||!seats.length)return;
+    const ai=seats.filter(s=>{const on=s.querySelector('.seg button.on');return on&&on.textContent.trim()==='AI';}).length,hu=seats.length-ai;
+    const p=document.createElement('p');p.className='intro-sum';
+    const t=document.createElement('b');t.textContent=`${seats.length} 人`;
+    p.append(t,` ${hu} 位真人${ai?`、${ai} 位 AI`:''}`);
+    const go=document.createElement('button');go.type='button';go.textContent='改設定';
+    go.addEventListener('click',()=>r.scrollIntoView({behavior:'smooth',block:'start'}));
+    p.append(go);acts.prepend(p);
   }
   function build(modal){
     const first=modal.firstElementChild;
@@ -26,7 +57,8 @@
     kids.forEach(k=>{if(left&&!LEFT(k))left=false;(left?l:r).appendChild(k);});
     const home=r.querySelector('.acts a.btn[href]');
     if(home){home.classList.add('intro-home');top.appendChild(home);}
-    if(cover)l.querySelector('.setup-art').appendChild(cover);
+    if(cover)dress(l);
+    summary(r);
     modal.append(top,l,r);
     return true;
   }

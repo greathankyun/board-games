@@ -39,10 +39,8 @@ button{font:inherit;color:inherit}
 
 /* 頁首 */
 .top{display:flex;align-items:center;gap:16px;padding:calc(14px + env(safe-area-inset-top,0px)) 0 12px;border-bottom:1px solid var(--line)}
-.brand{display:flex;align-items:center;gap:12px;text-decoration:none;margin-right:auto}
-.brand svg{width:38px;height:34px;flex:none}
-.brand b{display:block;font-family:var(--f-serif);font-weight:900;font-size:26px;letter-spacing:.06em;line-height:1.05}
-.brand small{display:block;font-family:var(--f-latin);font-size:10px;letter-spacing:.42em;margin-top:3px}
+.brand{display:block;margin-right:auto}
+.brand img{display:block;width:auto;height:44px}
 .tabs{display:none;gap:44px;margin:0 auto}
 .tabs button{background:none;border:0;padding:6px 14px 9px;font-family:var(--f-serif);font-weight:900;font-size:18px;letter-spacing:.06em;cursor:pointer;border-bottom:3px solid transparent}
 .tabs button[aria-current="page"]{color:var(--accent);border-bottom-color:var(--accent)}
@@ -52,18 +50,17 @@ button{font:inherit;color:inherit}
 .install svg{width:16px;height:16px}
 
 /* 標語 */
-.hero{position:relative;isolation:isolate;display:grid;gap:18px;align-items:center;padding:20px 0 6px}
+.hero{position:relative;isolation:isolate;display:grid;gap:10px;justify-items:center;text-align:center;padding:16px 0 4px}
 .hero>*{position:relative;z-index:1}
 /* 極淡的復古海圖：經緯格、虛線航線、小羅盤（靜態，不動畫，不另外載檔） */
 .hero::before{content:"";position:absolute;z-index:0;inset:4px -16px 0;pointer-events:none;opacity:.55;
   background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='760' height='260' viewBox='0 0 760 260' fill='none' stroke='%23C9B9A2'%3E%3Cg stroke-width='.8'%3E%3Cpath d='M0 40H760M0 100H760M0 160H760M0 220H760'/%3E%3Cpath d='M60 0Q48 130 60 260M190 0Q182 130 190 260M320 0V260M450 0Q458 130 450 260M580 0Q592 130 580 260M710 0Q726 130 710 260'/%3E%3C/g%3E%3Cpath d='M28 214C130 190 170 120 280 128S440 196 540 150 650 66 744 52' stroke-width='1.4' stroke-dasharray='6 7' stroke-linecap='round'/%3E%3Cpath d='M276 122l8 8M284 122l-8 8M736 46l8 8M744 46l-8 8' stroke-width='1.4' stroke-linecap='round'/%3E%3Cg transform='translate(628 172)' stroke-width='1'%3E%3Ccircle r='30'/%3E%3Ccircle r='24' stroke-dasharray='2 4'/%3E%3Cpath d='M0-40V40M-40 0H40'/%3E%3Cpath d='M0-30L6 0 0 30-6 0Z' fill='%23D7C8B3'/%3E%3Cpath d='M-30 0L0-6 30 0 0 6Z'/%3E%3C/g%3E%3C/svg%3E") left top/760px 260px no-repeat;
   -webkit-mask-image:radial-gradient(ellipse 70% 75% at 40% 50%,#000 35%,transparent 100%);mask-image:radial-gradient(ellipse 70% 75% at 40% 50%,#000 35%,transparent 100%)}
-.eyebrow{display:flex;white-space:nowrap;align-items:center;gap:clamp(10px,3vw,18px);margin:0;font-family:var(--f-latin);font-size:clamp(8px,2.45vw,11px);letter-spacing:clamp(.08em,.45vw,.32em);color:var(--muted);text-transform:uppercase}
-.eyebrow::after{content:"";flex:0 1 70px;min-width:0;height:1px;background:var(--line)}
-.hero h1{font-family:var(--f-serif);font-weight:900;font-size:clamp(30px,7.6vw,52px);letter-spacing:.06em;line-height:1.25;margin:10px 0 6px}
+.hero .wordmark{margin:0;line-height:0}
+/* 字標圖檔本身帶一點印刷紙紋，和海圖的紙感接起來 */
+.hero .wordmark img{width:auto;height:clamp(118px,34vw,150px);max-width:100%}
+.hero .line{font-family:var(--f-serif);font-weight:900;font-size:clamp(22px,6vw,34px);letter-spacing:.06em;line-height:1.3;margin:0 0 4px}
 .hero p.sub{margin:0;letter-spacing:.18em;font-size:clamp(14px,3.6vw,17px)}
-.hero .sub .long{display:block}
-.boxes{display:none;position:relative;height:190px}
 
 /* 分類與搜尋 */
 .toolbar{display:grid;gap:14px;padding:16px 0 18px}
@@ -169,19 +166,35 @@ dialog::backdrop{background:rgba(30,27,24,.45)}
 .atlas-frame{position:relative;border:1.5px solid #8A6A45;border-radius:6px;padding:6px;background:#EADFCB;box-shadow:0 10px 26px -18px rgba(40,28,18,.6)}
 .atlas-frame::before{content:"";position:absolute;inset:3px;border:1px solid rgba(138,106,69,.45);border-radius:4px;pointer-events:none}
 .atlas-map svg{display:block;width:100%;height:auto;border-radius:3px}
-.atlas-map text{font-family:var(--f-serif)}
 .isle{cursor:pointer;outline:none}
 .isle .lift{transition:transform .25s ease}
-.isle:hover .lift,.isle:focus-visible .lift,.isle.on .lift{transform:translateY(-4px)}
-.isle .land{transition:fill .2s}
-.isle:hover .land,.isle.on .land{fill:#FFF8EA}
-.isle .ring{opacity:0;transition:opacity .2s}
-.isle:focus-visible .ring,.isle.on .ring{opacity:1}
+.isle:hover .lift,.isle:focus-visible .lift,.isle.on .lift{transform:translateY(-5px)}
+.isle .art{transition:opacity .25s,filter .25s}
+.isle .blob{display:none}
+.isle.no-art .blob{display:inline}
+.isle .plate{fill:#F7F2E9;stroke:#8A6A45;stroke-width:1.3}
+.isle-name{font-family:var(--f-serif);font-weight:900;fill:#1E1B18}
+.isle-no{font-family:var(--f-latin);fill:#7B2A25}
+.isle:hover .plate,.isle.on .plate{fill:#FFFDF7}
+.isle:focus-visible .plate,.isle.on .plate{stroke:var(--accent);stroke-width:3}
 .isle .fav-mark{display:none}
 .isle.is-fav .fav-mark{display:inline}
-.isle.dim{opacity:.28}
-.isle.dim:hover,.isle.dim:focus-visible{opacity:.7}
-.isle-name{paint-order:stroke;stroke:#EADFCB;stroke-width:5px;stroke-linejoin:round}
+/* 不符合分類：島變淡，島名仍然看得清楚 */
+.isle.dim .art,.isle.dim .blob{opacity:.3;filter:grayscale(.6)}
+.isle.dim .tag{opacity:.72}
+.isle.dim:hover .art,.isle.dim:focus-visible .art{opacity:.75;filter:none}
+/* 手機：海圖／名錄切換 */
+.seg{display:none}
+@media (max-width:759px){
+  .seg{display:grid;grid-template-columns:1fr 1fr;border:1.5px solid var(--accent);border-radius:999px;overflow:hidden;margin:0 0 14px}
+  .seg button{min-height:44px;border:0;background:transparent;font-family:var(--f-serif);font-weight:900;font-size:17px;letter-spacing:.14em;color:var(--accent);cursor:pointer}
+  .seg button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
+  body[data-mode="map"] .register,body[data-mode="list"] .atlas{display:none}
+  .route,.atlas .sec-head .en{display:none}
+  .hero p.sub{font-size:14px;letter-spacing:.06em}
+  .hero .sub .long{display:block}
+  .atlas-frame{margin:0 -10px;padding:4px}
+}
 .ship{animation:bob 3.2s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
 @keyframes bob{50%{transform:translateY(-3px) rotate(-2deg)}}
 @media (prefers-reduced-motion:reduce){ .ship{animation:none} .isle .lift{transition:none} .isle:hover .lift,.isle:focus-visible .lift,.isle.on .lift{transform:none} }
@@ -220,6 +233,8 @@ main{position:relative}
 
 /* 平板以上 */
 @media (min-width:640px){
+  .hero{grid-template-columns:auto 1fr;gap:clamp(24px,4vw,52px);align-items:center;justify-items:start;text-align:left;padding:16px 12px 4px}
+  .hero .wordmark img{height:clamp(130px,15vw,176px)}
   .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .banner{aspect-ratio:2.3/1}
   .banner .t{font-size:clamp(26px,4.4vw,44px)}
@@ -231,12 +246,9 @@ main{position:relative}
   :root{--nav-h:0px}
   .top{padding-top:calc(18px + env(safe-area-inset-top,0px))}
   .brand{margin-right:0}
+  .brand img{height:50px}
   .tabs{display:flex}
   .icon-btn{display:block}
-  .hero{grid-template-columns:1fr 420px;padding:26px 24px 10px}
-  .hero .sub .long{display:inline}
-  .hero::before{inset:0 auto 0 0;width:calc(100% - 400px)}
-  .boxes{display:block}
   .toolbar{grid-template-columns:auto 1fr minmax(220px,320px);align-items:center;gap:0;padding:14px 24px}
   .count{order:1;display:block;padding-right:28px;border-right:1px solid var(--line);margin-right:28px}
   .chips{margin:0;padding:2px 0;flex-wrap:wrap;order:2;gap:8px}
@@ -258,35 +270,13 @@ main{position:relative}
 @media (max-width:999px){ :root{--nav-h:64px} .icon-btn{display:none} }
 @media (max-width:380px){ .install span{display:none} .install{padding:8px 11px} }
 
-/* 桌面標語右側的遊戲盒堆疊 */
-.boxes{filter:drop-shadow(0 22px 18px rgba(40,28,18,.28))}
-.boxes .hero-art{position:absolute;right:0;top:50%;transform:translateY(-50%);width:100%;height:auto}
-.boxes.has-hero{filter:none}
-.boxes.has-hero .box{display:none}
-.box{--d:14px;position:absolute;background:var(--g-bg);color:var(--g-ink);display:flex;flex-direction:column;justify-content:center;padding:0 16px;isolation:isolate}
-.box .face{position:absolute;inset:0;overflow:hidden;z-index:0;background:
-  linear-gradient(115deg,transparent 0 68%,color-mix(in srgb,var(--g-acc) 45%,transparent) 68% 74%,transparent 74% 78%,color-mix(in srgb,var(--g-acc) 25%,transparent) 78% 100%),
-  linear-gradient(180deg,rgba(255,255,255,.08),rgba(0,0,0,.12))}
-.box .face::after{content:"";position:absolute;inset:0;mix-blend-mode:multiply;opacity:.6;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 .4 0 0 0 0 .33 0 0 0 0 .25 0 0 0 .4 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
-.box .face img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:right center}
-.box::before{content:"";position:absolute;left:0;bottom:100%;width:100%;height:var(--d);background:color-mix(in srgb,var(--g-bg) 78%,#fff);transform:skewX(-45deg);transform-origin:bottom left}
-.box::after{content:"";position:absolute;top:0;left:100%;width:var(--d);height:100%;background:color-mix(in srgb,var(--g-bg) 62%,#000);transform:skewY(-45deg);transform-origin:top left}
-.box b{position:relative;z-index:2;font-family:var(--f-serif);font-weight:900;font-size:25px;letter-spacing:.05em;line-height:1.1;text-shadow:0 1px 0 rgba(0,0,0,.15)}
-.box small{display:block;font-family:var(--f-latin);font-weight:400;font-size:7.5px;letter-spacing:.26em;margin-top:5px;opacity:.85}
-.box .rule{position:relative;z-index:2;display:block;width:34px;height:2px;background:currentColor;opacity:.6;margin-top:8px}
-.box.tall{justify-content:flex-start;padding-top:16px}
-.box.tall b{font-size:24px;white-space:nowrap}
-.box.tall .face{background:linear-gradient(160deg,transparent 0 55%,color-mix(in srgb,var(--g-acc) 40%,transparent) 55% 100%),linear-gradient(180deg,rgba(255,255,255,.08),rgba(0,0,0,.12))}
 </style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M12 4.5l2.4 7.5h-4.8z" fill="currentColor"/><path d="M12 19.5l2.4-7.5h-4.8z" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/><path d="M12 1v2M12 21v2M1 12h2M21 12h2" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></symbol></svg>
 <div class="wrap">
   <header class="top">
-    <a class="brand" href="./" aria-label="遊戲群島 Playlands 首頁">
-      <svg viewBox="0 0 38 34" aria-hidden="true"><circle cx="19" cy="17" r="14.5" fill="none" stroke="#B07A3A" stroke-width="1.5"/><path d="M19 1.5v3.2M19 29.3v3.2M3.5 17h3.2M31.3 17h3.2" stroke="#B07A3A" stroke-width="1.5" stroke-linecap="round"/><path d="M19 5.5l3.4 11.5h-6.8z" fill="#7B2A25"/><path d="M19 28.5l3.4-11.5h-6.8z" fill="none" stroke="#7B2A25" stroke-width="1.3" stroke-linejoin="round"/><path d="M9.5 24.5c2.2-2.6 4.4-2.6 6.6 0M21.9 24.5c2.2-2.6 4.4-2.6 6.6 0" fill="none" stroke="#B07A3A" stroke-width="1.2" stroke-linecap="round"/></svg>
-      <span><b>遊戲群島</b><small>PLAYLANDS</small></span>
-    </a>
+    <a class="brand" href="./" aria-label="遊戲群島 Playlands 首頁"><img src="assets/brand/emblem.webp" width="160" height="155" alt=""></a>
     <nav class="tabs" aria-label="分頁">
       <button type="button" data-view="hall" aria-current="page">群島</button>
       <button type="button" data-view="fav">我的小島</button>
@@ -296,12 +286,11 @@ main{position:relative}
   </header>
 
   <section class="hero">
-    <div>
-      <p class="eyebrow">An Archipelago of Original Board Games</p>
-      <h1>每一局，都值得入席。</h1>
+    <h1 class="wordmark"><img src="assets/brand/wordmark.webp" width="1000" height="454" alt="遊戲群島 Playlands" fetchpriority="high"></h1>
+    <div class="slogan">
+      <p class="line">每一局，都值得入席。</p>
       <p class="sub"><span class="long">每款遊戲都是一座島，</span>找到今天想登陸的那一座。</p>
     </div>
-    <div class="boxes" id="boxes" aria-hidden="true"></div>
   </section>
 
   <section class="toolbar" aria-label="篩選">
@@ -314,6 +303,10 @@ main{position:relative}
   </section>
   <div class="route" aria-hidden="true"><svg><use href="#i-compass"/></svg></div>
 
+  <div class="seg" id="seg" role="group" aria-label="顯示方式">
+    <button type="button" data-mode-btn="map">海圖</button><button type="button" data-mode-btn="list">名錄</button>
+  </div>
+
   <section class="atlas" aria-labelledby="atlasTitle">
     <div class="sec-head"><h2 id="atlasTitle"><svg aria-hidden="true"><use href="#i-compass"/></svg>群島海圖</h2><span class="en">Chart of the Archipelago</span><p>點一座島，看看島上在玩什麼。</p></div>
     <div class="atlas-frame">
@@ -322,12 +315,14 @@ main{position:relative}
     </div>
   </section>
 
+  <section class="register">
   <div class="sec-head"><h2>島嶼名錄</h2><span class="en">Island Register</span><p>沿著航線，一座一座登島。</p></div>
   <main>
     <svg class="voyage" id="voyage" aria-hidden="true"></svg>
     <div class="grid" id="grid"></div>
     <button class="more" id="more" type="button" hidden></button>
   </main>
+  </section>
 
   <div class="route route-strip" aria-hidden="true"><svg><use href="#i-compass"/></svg></div>
   <section class="strip">
@@ -443,7 +438,7 @@ const CATS=['策略','推理','派對','經營','家庭','合作'];
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
-const state={view:location.hash==='#fav'?'fav':'hall',cat:'全部',q:'',expanded:false,fav:new Set(store.get('lobby.fav',[]))};
+const state={view:location.hash==='#fav'?'fav':'hall',cat:'全部',q:'',expanded:false,mode:store.get('lobby.mode','map')==='list'?'list':'map',fav:new Set(store.get('lobby.fav',[]))};
 const heart='<svg viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-9-9.3C2 7.4 4.2 4.5 7.3 4.5c2 0 3.4 1.1 4.7 2.8 1.3-1.7 2.7-2.8 4.7-2.8 3.1 0 5.3 2.9 4.3 6.2-1.5 4.7-9 9.3-9 9.3z" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>';
 const arrow='<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12L12 4M6 4h6v6"/></svg>';
 
@@ -474,6 +469,14 @@ function matches(g){
   if(q){const hay=(g.name+g.en+g.tag+g.kind+g.cats.join('')+g.desc+(g.online?'線上連線':'')).toLowerCase();if(!q.split(/\s+/).every(w=>hay.includes(w)))return false;}
   return true;
 }
+/* 手機的海圖／名錄切換。搜尋或看「我的小島」時一律顯示名錄，才看得到結果。 */
+function syncMode(){
+  const forced=state.view==='fav'||state.q.trim(),mode=forced?'list':state.mode;
+  document.body.dataset.mode=mode;$('#seg').hidden=!!forced;
+  document.querySelectorAll('[data-mode-btn]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.modeBtn===mode));
+}
+$('#seg').addEventListener('click',e=>{const b=e.target.closest('[data-mode-btn]');if(!b)return;
+  state.mode=b.dataset.modeBtn;store.set('lobby.mode',state.mode);closePop(false);render();});
 const pageSize=()=>matchMedia('(min-width:640px)').matches?6:4;
 
 function render(){
@@ -488,6 +491,7 @@ function render(){
       :'<div class="empty"><b>航線上找不到這座島</b>換個關鍵字或分類，再出航一次。</div>';
   }
   $('#grid').innerHTML=html;
+  syncMode();
   const more=$('#more');
   more.hidden=list.length<=limit;
   more.textContent=`探索全部 ${GAMES.length} 座島 ↓`;
@@ -514,9 +518,9 @@ $('#searchJump').addEventListener('click',()=>{$('#q').focus();$('#q').scrollInt
 let lastPage=pageSize();addEventListener('resize',()=>{const p=pageSize();if(p!==lastPage){lastPage=p;render();}renderAtlas();drawVoyage();});
 
 /* ── 群島海圖 ──
-   每款遊戲是一座島。島形用遊戲 id 當種子隨機生成，所以每次打開都長一樣。
-   寬螢幕排 6×3、手機排 3×6，空出來的格子放圖名框、羅盤和海浪。 */
-const SEP='#8A6A45',LAND='#F6EEDD',SHADE='#D8C8AC',SEA='#EADFCB';
+   每款遊戲是一座島，插畫在 assets/atlas/<遊戲 id>.webp（560×500，島底對齊，用 docs/build-islands.py 產生）。
+   寬螢幕排 5×4、手機排 3×6，蛇行排列；空格放羅盤。新遊戲還沒有插畫時，先用一塊隨機島形代替。 */
+const SEP='#8A6A45',LAND='#F6EEDD';
 function hash(s){let h=2166136261;for(const c of s){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}return h>>>0}
 function rng(seed){let s=seed||1;return()=>{s=(Math.imul(s,1664525)+1013904223)>>>0;return s/4294967296}}
 const f1=n=>n.toFixed(1);
@@ -537,83 +541,61 @@ function coords(g){const r=rng(hash(g.id+'@'));const la=21+r()*4.6,lo=119.3+r()*
 const isleNo=g=>String(GAMES.indexOf(g)+1).padStart(2,'0');
 
 const LAYOUTS={
-  wide:{W:1400,H:600,cols:7,rows:3,empty:['0,0','6,2'],R:[46,60],name:19,num:11,jx:34,jy:16},
-  tall:{W:390,H:910,cols:3,rows:7,empty:['0,0','2,6'],R:[32,39],name:14,num:9,jx:7,jy:8}
+  wide:{W:1400,cols:5,ch:252,top:6,isle:256,name:21,num:13,jx:10,jy:7,empty:['4,3','0,3','1,3']},
+  tall:{W:390,cols:3,ch:138,top:8,isle:124,name:14.5,num:0,jx:0,jy:5,empty:[]}
 };
 const layoutKey=()=>matchMedia('(min-width:760px)').matches?'wide':'tall';
 
 function waveMark(x,y,s){return `<path d="M${f1(x)} ${f1(y)}q${s} -${s} ${s*2} 0t${s*2} 0" />`;}
 function compassRose(cx,cy,r){
   let star='';for(let i=0;i<8;i++){const a=i*Math.PI/4,big=i%2===0,L=big?r:r*.62,w=big?r*.16:r*.11;
-    const tip=[Math.sin(a)*L,-Math.cos(a)*L],l=[Math.sin(a-Math.PI/2)*w,-Math.cos(a-Math.PI/2)*w],rt=[-l[0],-l[1]];
-    star+=`<path d="M0 0L${f1(l[0])} ${f1(l[1])}L${f1(tip[0])} ${f1(tip[1])}Z" fill="${big?'#7B2A25':SEP}" opacity="${big?.85:.6}"/><path d="M0 0L${f1(rt[0])} ${f1(rt[1])}L${f1(tip[0])} ${f1(tip[1])}Z" fill="${LAND}" stroke="${SEP}" stroke-width=".8"/>`;}
-  return `<g transform="translate(${cx} ${cy})" aria-hidden="true"><circle r="${r*1.08}" fill="none" stroke="${SEP}" stroke-width="1"/><circle r="${r*.9}" fill="none" stroke="${SEP}" stroke-width=".6" stroke-dasharray="2 4"/>${star}<circle r="${r*.07}" fill="${SEP}"/><text y="${-r*1.22}" text-anchor="middle" font-size="${Math.round(r*.32)}" font-weight="900" fill="#7B2A25" font-family="Georgia,serif">N</text></g>`;
+    const tip=[Math.sin(a)*L,-Math.cos(a)*L],l=[Math.sin(a-Math.PI/2)*w,-Math.cos(a-Math.PI/2)*w];
+    star+=`<path d="M0 0L${f1(l[0])} ${f1(l[1])}L${f1(tip[0])} ${f1(tip[1])}Z" fill="${big?'#7B2A25':'#B98A3E'}"/><path d="M0 0L${f1(-l[0])} ${f1(-l[1])}L${f1(tip[0])} ${f1(tip[1])}Z" fill="${big?'#F6EEDD':'#E3C586'}"/>`;}
+  return `<g transform="translate(${f1(cx)} ${f1(cy)})" aria-hidden="true"><circle r="${r*1.1}" fill="#F6EEDD" stroke="${SEP}" stroke-width="2.5"/><circle r="${r*.92}" fill="none" stroke="${SEP}" stroke-width=".8" stroke-dasharray="2 4"/>${star}<circle r="${r*.08}" fill="#B98A3E"/></g>`;
 }
 
 function atlasSVG(key){
-  const L=LAYOUTS[key],cw=L.W/L.cols,ch=L.H/L.rows;
-  // 蛇行排列：第一列由左到右、第二列由右到左…，跳過空格
-  const cells=[];for(let r=0;r<L.rows;r++){const row=[];for(let c=0;c<L.cols;c++)if(!L.empty.includes(c+','+r))row.push([c,r]);cells.push(...(r%2?row.reverse():row));}
+  const L=LAYOUTS[key],cw=L.W/L.cols,all=GAMES.length;
+  // 蛇行排列：第一列由左到右、第二列由右到左…，跳過空格；島變多時自動加列
+  const cells=[];for(let r=0;cells.length<all;r++){const row=[];for(let c=0;c<L.cols;c++)if(!L.empty.includes(c+','+r))row.push([c,r]);cells.push(...(r%2?row.reverse():row));}
+  const rows=Math.max(...cells.slice(0,all).map(c=>c[1]))+1,H=L.top+rows*L.ch+10,iw=L.isle,ih=iw*500/560;
   const isles=GAMES.map((g,i)=>{const [c,r]=cells[i],rand=rng(hash(g.id));
-    const R=L.R[0]+rand()*(L.R[1]-L.R[0]);
-    return {g,R,rand,x:(c+.5)*cw+(rand()-.5)*2*L.jx,y:(r+.5)*ch-L.name*.55+(rand()-.5)*2*L.jy};});
-  let s=`<svg viewBox="0 0 ${L.W} ${L.H}" role="group" aria-label="群島海圖，共 ${GAMES.length} 座島">`;
-  s+=`<rect width="${L.W}" height="${L.H}" fill="${SEA}"/>`;
-  // 經緯格
-  s+=`<g stroke="#CDBB9F" stroke-width=".8" fill="none" aria-hidden="true">`;
-  const gx=key==='wide'?120:78,gy=key==='wide'?100:104;
-  for(let x=gx;x<L.W;x+=gx)s+=`<path d="M${x} 0V${L.H}"/>`;
-  for(let y=gy;y<L.H;y+=gy)s+=`<path d="M0 ${y}H${L.W}"/>`;
-  s+=`</g><g font-family="Georgia,serif" font-size="${key==='wide'?10:8}" fill="#A08C72" letter-spacing="1" aria-hidden="true">`;
-  for(let y=gy,i=0;y<L.H;y+=gy,i++)s+=`<text x="5" y="${y-4}">${26-i}°N</text>`;
-  s+=`</g>`;
+    return {g,rand,x:(c+.5)*cw+(rand()-.5)*2*L.jx,y:L.top+r*L.ch+ih+(rand()-.5)*2*L.jy};});
+  const used=new Set(cells.slice(0,all).map(c=>c.join())),free=[];
+  for(let r=0;r<rows;r++)for(let c=0;c<L.cols;c++)if(!used.has(c+','+r))free.push([c,r]);
+  let s=`<svg viewBox="0 0 ${L.W} ${H}" role="group" aria-label="群島海圖，共 ${all} 座島">
+    <defs><radialGradient id="shoal"><stop offset=".45" stop-color="#CFE0D6" stop-opacity=".95"/><stop offset=".78" stop-color="#BBD3CA" stop-opacity=".5"/><stop offset="1" stop-color="#A9C6BE" stop-opacity="0"/></radialGradient></defs>
+    <rect width="${L.W}" height="${H}" fill="#93B4AD"/>
+    <image href="assets/atlas/_sea-${key}.webp" width="${L.W}" height="${H}" preserveAspectRatio="xMidYMid slice" aria-hidden="true" onerror="this.remove()"/>`;
+  // 淺灘
+  isles.forEach(o=>{s+=`<ellipse cx="${f1(o.x)}" cy="${f1(o.y-ih*.27)}" rx="${f1(iw*.62)}" ry="${f1(ih*.42)}" fill="url(#shoal)" aria-hidden="true"/>`;});
   // 海浪
-  const wr=rng(hash('waves'+key));s+=`<g stroke="#B4A084" stroke-width="1.1" fill="none" stroke-linecap="round" aria-hidden="true">`;
-  for(let k=0;k<(key==='wide'?90:60);k++){const x=wr()*L.W,y=wr()*L.H;
-    if(isles.some(o=>Math.hypot(o.x-x,(o.y-y)*1.1)<o.R+(key==='wide'?44:30)))continue;
-    if(key==='wide'&&x<230&&y<190)continue;s+=waveMark(x,y,key==='wide'?5:4);}
-  s+=`</g>`;
-  // 航線
-  const pts=isles.map(o=>[o.x,o.y]);const start=key==='wide'?[150,215]:[cw*.5,ch*.55];
-  let d=`M${f1(start[0])} ${f1(start[1])}`;let prev=start;
-  pts.forEach((p,i)=>{const mx=(prev[0]+p[0])/2,my=(prev[1]+p[1])/2,dx=p[0]-prev[0],dy=p[1]-prev[1],bend=(i%2?1:-1)*.18;
-    d+=`Q${f1(mx-dy*bend)} ${f1(my+dx*bend)} ${f1(p[0])} ${f1(p[1])}`;prev=p;});
-  s+=`<path d="${d}" fill="none" stroke="${SEP}" stroke-width="1.6" stroke-dasharray="7 7" stroke-linecap="round" opacity=".6" aria-hidden="true"/>`;
-  // 帆船（航線起點）
-  const sc=key==='wide'?1.25:.95;
-  s+=`<g transform="translate(${f1(start[0])} ${f1(start[1])}) scale(${sc})" aria-hidden="true"><g class="ship"><path d="M-16 6h32l-6 8h-20z" fill="#7B2A25"/><path d="M0 6V-22" stroke="${SEP}" stroke-width="1.6"/><path d="M2 -20l14 20H2z" fill="${LAND}" stroke="${SEP}" stroke-width="1.2"/><path d="M-2 -16L-13 2H-2z" fill="${LAND}" stroke="${SEP}" stroke-width="1.2"/><path d="M0 -22l7 3-7 3" fill="#B07A3A"/></g></g>`;
-  // 圖名框（寬版）與羅盤、比例尺
-  if(key==='wide'){
-    s+=`<g transform="translate(26 26)" aria-hidden="true"><rect width="196" height="118" fill="${LAND}" stroke="${SEP}" stroke-width="1.4"/><rect x="5" y="5" width="186" height="108" fill="none" stroke="${SEP}" stroke-width=".7"/>
-      <text x="98" y="36" text-anchor="middle" font-family="Georgia,serif" font-size="11" letter-spacing="5" fill="${SEP}">PLAYLANDS</text>
-      <text x="98" y="70" text-anchor="middle" font-size="26" font-weight="900" letter-spacing="3" fill="#1E1B18">遊戲群島</text>
-      <path d="M40 82h116" stroke="${SEP}" stroke-width=".7"/>
-      <text x="98" y="100" text-anchor="middle" font-size="12" letter-spacing="3" fill="#6B6258">全圖・${zhNum(GAMES.length)}島</text></g>`;
-    s+=compassRose((L.cols-.5)*cw,(L.rows-.5)*ch-6,58);
-    s+=`<g transform="translate(${(L.cols-1)*cw+40} ${L.H-14})" font-family="Georgia,serif" font-size="10" fill="${SEP}" aria-hidden="true"><path d="M0 0h120" stroke="${SEP}" stroke-width="1"/><path d="M0 0h30M60 0h30" stroke="${SEP}" stroke-width="4"/><path d="M0 -5v10M120 -5v10" stroke="${SEP}"/><text y="-9">0</text><text x="112" y="-9">100 浬</text></g>`;
-  }else{
-    s+=compassRose((L.cols-.5)*cw,(L.rows-.5)*ch-4,40);
-  }
+  const wr=rng(hash('waves'+key));s+='<g stroke="#EAF2EC" stroke-width="1.5" fill="none" stroke-linecap="round" opacity=".6" aria-hidden="true">';
+  for(let k=0;k<(key==='wide'?120:60);k++){const x=wr()*L.W,y=wr()*H;
+    if(isles.some(o=>Math.abs(o.x-x)<iw*.58&&y>o.y-ih*1.02&&y<o.y+L.name*2))continue;
+    s+=waveMark(x,y,key==='wide'?6:4);}
+  s+='</g>';
+  // 航線：從碼頭連到碼頭，畫在島的下面
+  let d='',prev=null;
+  isles.forEach((o,i)=>{const p=[o.x,o.y-ih*.12];if(!prev)d=`M${f1(p[0])} ${f1(p[1])}`;
+    else{const mx=(prev[0]+p[0])/2,my=(prev[1]+p[1])/2,b=(i%2?1:-1)*.12;d+=`Q${f1(mx-(p[1]-prev[1])*b)} ${f1(my+(p[0]-prev[0])*b)} ${f1(p[0])} ${f1(p[1])}`;}prev=p;});
+  s+=`<path d="${d}" fill="none" stroke="#FBF4E4" stroke-width="${key==='wide'?3.4:2.2}" stroke-dasharray="${key==='wide'?'10 8':'6 5'}" stroke-linecap="round" aria-hidden="true"/>`;
+  // 空格：最後一格放羅盤，其他放帆船
+  free.forEach(([c,r],i)=>{const x=(c+.5)*cw,y=L.top+(r+.5)*L.ch;
+    if(i===free.length-1){s+=compassRose(x,y,key==='wide'?78:42);return;}
+    const k=(key==='wide'?2.1:1.3)*(i%2?.62:1),dy=i%2?-L.ch*.16:L.ch*.06; // 遠近各一艘，朝向相反
+    s+=`<g transform="translate(${f1(x)} ${f1(y+dy)}) scale(${f1(i%2?-k:k)} ${f1(k)})" aria-hidden="true"><g class="ship"><path d="M-20 13q5-4 10 0t10 0 10 0 10 0" fill="none" stroke="#EAF2EC" stroke-width="1.4"/><path d="M-16 4h32l-6 9h-20z" fill="#7B2A25" stroke="#3B2A1C" stroke-width="1.2" stroke-linejoin="round"/><path d="M0 4V-24" stroke="#3B2A1C" stroke-width="1.6"/><path d="M2 -21q14 9 14 22H2z" fill="#FBF4E4" stroke="#3B2A1C" stroke-width="1.1"/><path d="M-2 -16q-11 8-11 17h11z" fill="#EBDCC0" stroke="#3B2A1C" stroke-width="1.1"/></g></g>`;});
   // 島
-  isles.forEach(({g,R,rand,x,y})=>{
-    const p=blobPts(R,rand),no=isleNo(g);
-    const m1=[(rand()-.6)*R*.5,(rand()-.4)*R*.35],m2=[m1[0]+R*.32,m1[1]+R*.12];
-    const mtn=([mx,my],k)=>`<path d="M${f1(mx-9*k)} ${f1(my+5*k)}L${f1(mx)} ${f1(my-7*k)}L${f1(mx+9*k)} ${f1(my+5*k)}" fill="none" stroke="${SEP}" stroke-width="1.3" stroke-linejoin="round"/><path d="M${f1(mx)} ${f1(my-7*k)}L${f1(mx+4*k)} ${f1(my+5*k)}" stroke="${SEP}" stroke-width=".8"/>`;
-    const k=R/55,fx=R*.28,fy=-R*.42;
+  isles.forEach(({g,rand,x,y})=>{
+    const no=isleNo(g),numW=L.num?L.num*2.1:0,tw=[...g.name].reduce((w,ch)=>w+(ch.charCodeAt(0)<256?.6:1.04),0)*L.name,pw=tw+numW+L.name*1.1,ph=L.name*1.62,ty=-L.name*.55;
+    const p=blobPts(iw*.36,rand);
     s+=`<g class="isle" data-isle="${g.id}" tabindex="0" role="button" aria-label="第 ${no} 島 ${esc(g.name)}，${esc(g.kind)}，${g.players}。看介紹" transform="translate(${f1(x)} ${f1(y)})"><g class="lift">
-      <path d="${smooth(p,1.32)}" fill="none" stroke="${SEP}" stroke-width=".8" stroke-dasharray="3 4" opacity=".55"/>
-      <path d="${smooth(p,1.15)}" fill="none" stroke="${SEP}" stroke-width=".8" opacity=".5"/>
-      <path class="ring" d="${smooth(p,1.5)}" fill="none" stroke="#7B2A25" stroke-width="2" stroke-dasharray="5 4"/>
-      <path d="${smooth(p,1)}" transform="translate(3 4)" fill="${SHADE}"/>
-      <path class="land" d="${smooth(p,1)}" fill="${LAND}" stroke="${SEP}" stroke-width="1.7"/>
-      <path d="${smooth(p,.82)}" fill="${g.bg}" opacity=".13"/>
-      <circle cx="${f1(m1[0]-R*.12)}" cy="${f1(m1[1]+R*.42)}" r="${f1(2.6*k)}" fill="#7E8B5E" opacity=".75"/><circle cx="${f1(m1[0]+R*.02)}" cy="${f1(m1[1]+R*.5)}" r="${f1(2.2*k)}" fill="#7E8B5E" opacity=".65"/>
-      ${mtn(m1,k*1.1)}${mtn(m2,k*.85)}
-      <path d="M${f1(fx)} ${f1(fy)}v${f1(-R*.5)}" stroke="#3B342D" stroke-width="1.4"/>
-      <path d="M${f1(fx)} ${f1(fy-R*.5)}l${f1(R*.34)} ${f1(R*.1)}-${f1(R*.34)} ${f1(R*.12)}z" fill="${g.bg}" stroke="#3B342D" stroke-width=".9"/>
-      <g class="fav-mark" transform="translate(${f1(-R*.62)} ${f1(-R*.5)}) scale(${f1(k*.8)})"><path d="M0 7s-8-4.6-9-9.3C-10-5.6-7.8-8.5-4.7-8.5c2 0 3.4 1.1 4.7 2.8 1.3-1.7 2.7-2.8 4.7-2.8 3.1 0 5.3 2.9 4.3 6.2C8 2.4 0 7 0 7z" fill="#7B2A25" stroke="${LAND}" stroke-width="1.5"/></g>
-      <g transform="translate(${f1(-R*.86)} ${f1(R*.42)})"><circle r="${f1(L.num*.95)}" fill="${LAND}" stroke="${SEP}" stroke-width="1"/><text y="${f1(L.num*.36)}" text-anchor="middle" font-family="Georgia,serif" font-size="${L.num}" fill="#5A4A36">${no}</text></g>
-      <text class="isle-name" y="${f1(R*1.0+L.name+4)}" text-anchor="middle" font-size="${L.name}" font-weight="900" letter-spacing="1.5" fill="#1E1B18">${esc(g.name)}</text>
+      <g class="blob" transform="translate(0 ${f1(-ih*.45)})"><path d="${smooth(p,1)}" transform="translate(4 6)" fill="#6E8F88"/><path d="${smooth(p,1)}" fill="${LAND}" stroke="${SEP}" stroke-width="2"/><path d="${smooth(p,.8)}" fill="${g.bg}" opacity=".35"/></g>
+      <image class="art" href="assets/atlas/${g.id}.webp" x="${f1(-iw/2)}" y="${f1(-ih)}" width="${iw}" height="${f1(ih)}" onerror="this.closest('.isle').classList.add('no-art');this.remove()"/>
+      <g class="tag" transform="translate(0 ${f1(ty)})"><rect class="plate" x="${f1(-pw/2)}" y="0" width="${f1(pw)}" height="${f1(ph)}" rx="3"/>
+        ${L.num?`<text class="isle-no" x="${f1(-pw/2+L.name*.5)}" y="${f1(ph*.68)}" font-size="${L.num}">${no}</text>`:''}
+        <text class="isle-name" x="${f1(-pw/2+L.name*.55+numW)}" y="${f1(ph*.7)}" font-size="${L.name}" textLength="${f1(tw)}">${esc(g.name)}</text>
+        <g class="fav-mark" transform="translate(${f1(pw/2)} 0) scale(${key==='wide'?1:.75})"><path d="M0 7s-8-4.6-9-9.3C-10-5.6-7.8-8.5-4.7-8.5c2 0 3.4 1.1 4.7 2.8 1.3-1.7 2.7-2.8 4.7-2.8 3.1 0 5.3 2.9 4.3 6.2C8 2.4 0 7 0 7z" fill="#7B2A25" stroke="${LAND}" stroke-width="1.5"/></g></g>
     </g></g>`;
   });
   return s+'</svg>';
@@ -677,12 +659,6 @@ function drawVoyage(){
 
 renderAtlas(true);render();
 if(document.fonts)document.fonts.ready.then(drawVoyage);
-
-/* 標語右側的遊戲盒（桌面版） */
-$('#boxes').innerHTML='<img class="hero-art" src="covers/hero.webp" alt="" onload="this.parentNode.classList.add(\'has-hero\')" onerror="this.remove()">'+[['proxy-war','left:8%;top:48px;width:56%;height:58px;--d:12px;padding-bottom:6px',''],['unsigned','left:3%;top:120px;width:60%;height:58px;--d:12px',''],['blank-agents','left:65%;top:14px;width:32%;height:164px;--d:16px','tall']].map(([id,pos,cls])=>{
-  const g=GAMES.find(x=>x.id===id);
-  return `<div class="box ${cls}" style="${pos};--g-bg:${g.bg};--g-ink:${g.ink};--g-acc:${g.acc}"><div class="face">${coverImg(g)}</div><b>${g.name}<small>${g.en.toUpperCase()}</small></b>${cls?'<i class="rule"></i>':''}</div>`;
-}).join('');
 
 /* 說明 */
 const help=$('#help');

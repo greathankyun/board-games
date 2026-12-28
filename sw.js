@@ -1,6 +1,6 @@
 // 遊戲群島 Playlands service worker：先用快取、背景更新，讓遊戲離線也能玩。
 // 新增遊戲時把檔案加進 PRECACHE，並把 VERSION 加一。
-const VERSION = 'v24';
+const VERSION = 'v25';
 const CACHE = 'board-games-' + VERSION;
 const FONT_CACHE = 'board-games-fonts-v2';
 const PRECACHE = [
@@ -36,6 +36,27 @@ const PRECACHE = [
   './assets/fonts/outfit.css',
   './assets/vendor/firebase-app-compat-10.12.2.js',
   './assets/vendor/firebase-database-compat-10.12.2.js',
+  './assets/atlas/proxy-war.webp',
+  './assets/atlas/blank-agents.webp',
+  './assets/atlas/unsigned.webp',
+  './assets/atlas/seven-days.webp',
+  './assets/atlas/wealth-road.webp',
+  './assets/atlas/red-envelope.webp',
+  './assets/atlas/office-mole.webp',
+  './assets/atlas/er-24.webp',
+  './assets/atlas/cat-cafe.webp',
+  './assets/atlas/influencer.webp',
+  './assets/atlas/pudu.webp',
+  './assets/atlas/taipei-rent.webp',
+  './assets/atlas/magic-exam.webp',
+  './assets/atlas/claw-master.webp',
+  './assets/atlas/time-pawn.webp',
+  './assets/atlas/stock-tycoon.webp',
+  './assets/atlas/futures-warrior.webp',
+  './assets/atlas/_sea-wide.webp',
+  './assets/atlas/_sea-tall.webp',
+  './assets/brand/emblem.webp',
+  './assets/brand/wordmark.webp',
   './assets/avatars/avatar-1.webp',
   './assets/avatars/avatar-2.webp',
   './assets/avatars/avatar-3.webp',

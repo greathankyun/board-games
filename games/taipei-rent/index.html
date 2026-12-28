@@ -130,7 +130,7 @@ main{grid-area:main;min-width:0}
 .intel .ilab svg{width:20px;height:20px}
 .intel ul{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column;gap:6px;max-height:260px;overflow:auto}
 .intel li{font-size:13.5px;line-height:1.45;display:flex;gap:8px;align-items:flex-start}
-.intel li .rt{font-family:var(--f-num);font-weight:700;font-size:11px;border:1.5px solid var(--pink2);border-radius:6px;padding:0 5px;background:var(--card);white-space:nowrap;margin-top:1px}
+.intel li .rt{font-family:var(--f-num);font-weight:700;font-size:12px;border:1.5px solid var(--pink2);border-radius:6px;padding:0 5px;background:var(--card);white-space:nowrap;margin-top:1px}
 .intel li.void{opacity:.45;text-decoration:line-through}
 .intel .inote{font-size:12.5px;color:#5B4A40;margin-top:8px}
 .intel .big{font-size:22px;font-weight:900;margin:8px 0 2px}
@@ -158,7 +158,7 @@ main{grid-area:main;min-width:0}
 .pl.cur{background:var(--pink)}
 .pl .av{width:52px;height:52px;flex:none}
 .pl .nm{font-size:17px;font-weight:900;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
-.tag{font-size:11px;font-weight:700;border:1.5px solid var(--line2);border-radius:6px;padding:0 5px;color:var(--muted);background:var(--card)}
+.tag{font-size:12px;font-weight:700;border:1.5px solid var(--line2);border-radius:6px;padding:0 5px;color:var(--muted);background:var(--card)}
 .pl .fig{display:flex;flex-wrap:wrap;gap:2px 12px;font-size:13px;color:var(--muted)}
 .pl .fig b{font-family:var(--f-num);font-weight:800;color:var(--ink);font-size:16px;margin-left:3px}
 
@@ -240,12 +240,12 @@ table.res th:first-child,table.res td:first-child{text-align:left;font-family:va
 .room.gov{background:var(--blue-bg);border-color:#B9D3EA}
 .room.pick{cursor:pointer}.room.pick:hover{border-color:var(--ink)}
 .room.sel{outline:3px solid var(--yellow);outline-offset:1px}
-.own{font-size:11px;font-weight:900;border-radius:6px;padding:0 6px;background:var(--card);border:1px solid var(--line2)}
-.rep{font-size:11px;font-weight:900;color:var(--down);background:var(--down-bg);border-radius:6px;padding:0 5px}
+.own{font-size:12px;font-weight:900;border-radius:6px;padding:0 6px;background:var(--card);border:1px solid var(--line2)}
+.rep{font-size:12px;font-weight:900;color:var(--down);background:var(--down-bg);border-radius:6px;padding:0 5px}
 .acts2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
 .acts2 button{border:2px solid rgba(255,255,255,.45);background:transparent;color:var(--green-ink);border-radius:12px;padding:8px 10px;cursor:pointer;text-align:left;display:flex;flex-direction:column;gap:1px}
 .acts2 button b{font-weight:900;font-size:15px}
-.acts2 button span{font-size:11.5px;opacity:.85;font-weight:700}
+.acts2 button span{font-size:12px;opacity:.85;font-weight:700}
 .acts2 button.on{background:var(--card);color:var(--ink);border-color:var(--card)}
 .acts2 button:disabled{opacity:.35;cursor:not-allowed}
 .timer{font-family:var(--f-num);font-weight:800;font-size:15px;border-radius:999px;padding:3px 12px;background:rgba(255,255,255,.16)}
@@ -779,7 +779,7 @@ function renderDesk(){
           return `<button data-act="${a}" class="${UI.act===a?'on':''}" ${any?'':'disabled'}><b>${inf.n}</b><span>${inf.d}</span></button>`;}).join('')}</div>`;
       if(UI.act&&UI.act!=='trade'&&UI.act!=='lottery'){
         const r=UI.room!=null?S.rooms[UI.room]:null;
-        h+=`<div class="dnote">${r?`${ACT_INFO[UI.act].n}：${rn(r)}${UI.act==='buy'?`，價格 ${price(i,r)}`:UI.act==='move'?`，月租 ${rent(r)}、居住 ${comfort(r)}`:''}`:'在左邊的房市點一間發亮的房間'}</div>
+        h+=`<div class="dnote">${r?`${ACT_INFO[UI.act].n}：${rn(r)}${UI.act==='buy'?`，價格 ${price(i,r)}`:UI.act==='move'?`，月租 ${rent(r)}、居住 ${comfort(r)}`:''}`:'在「台北房市」點一間發亮的房間'}</div>
           <button class="confirm" id="btnDo" ${r?'':'disabled'}>確定${ACT_INFO[UI.act].n} ${ICONS.arrow}</button>`;
       }else if(UI.act==='lottery'){
         h+=`<div class="dnote">登記後，本輪結束時如果有空的社宅，會在登記的人裡抽籤（房客兩張籤）。社宅月租 1、居住 3。</div><button class="confirm" id="btnDo">登記抽籤 ${ICONS.arrow}</button>`;
